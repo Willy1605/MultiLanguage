@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/qml">
+        <file>main.qml</file>
+    </qresource>
+    <qresource prefix="/translations">
+        <file>translations/app_en.qm</file>
+        <file>translations/app_tr.qm</file>
+    </qresource>
+</RCC>
