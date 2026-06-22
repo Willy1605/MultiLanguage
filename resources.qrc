@@ -6,4 +6,7 @@
         <file>translations/app_en.qm</file>
         <file>translations/app_tr.qm</file>
     </qresource>
+    <qresource prefix="/">
+        <file>tools.json</file>
+    </qresource>
 </RCC>

@@ -76,16 +76,19 @@
   <!-- ── Source / Header files ───────────────────────────────── -->
   <ItemGroup>
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="ToolLauncher.cpp" />
   </ItemGroup>
 
   <ItemGroup>
     <!-- QtMsBuild will run moc on headers that contain Q_OBJECT -->
     <QtMoc Include="LanguageSwitcher.h" />
+    <QtMoc Include="ToolLauncher.h" />
   </ItemGroup>
 
-  <!-- ── QML file ────────────────────────────────────────────── -->
+  <!-- ── QML / data files ────────────────────────────────────── -->
   <ItemGroup>
     <None Include="main.qml" />
+    <None Include="tools.json" />
   </ItemGroup>
 
   <!-- ── Qt resource file (rcc) ──────────────────────────────── -->

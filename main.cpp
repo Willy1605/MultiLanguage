@@ -4,6 +4,7 @@
 #include <QTranslator>
 #include <QLocale>
 #include "LanguageSwitcher.h"
+#include "ToolLauncher.h"
 
 int main(int argc, char *argv[])
 {
@@ -20,8 +21,11 @@ int main(int argc, char *argv[])
     app.installTranslator(&translator);
 
     LanguageSwitcher switcher(engine, translator);
-    engine.rootContext()->setContextProperty("currentLang", defaultLang);
-    engine.rootContext()->setContextProperty("languageSwitcher", &switcher);
+    engine.rootContext()->setContextProperty("currentLang",        defaultLang);
+    engine.rootContext()->setContextProperty("languageSwitcher",   &switcher);
+
+    ToolLauncher toolLauncher;
+    engine.rootContext()->setContextProperty("toolLauncher", &toolLauncher);
 
     engine.load(QUrl(QStringLiteral("qrc:/qml/main.qml")));
     if (engine.rootObjects().isEmpty())

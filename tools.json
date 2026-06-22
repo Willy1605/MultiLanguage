@@ -1,0 +1,46 @@
+{
+    "tools": [
+        {
+            "id": "notepad",
+            "name": "Notepad",
+            "path": "notepad.exe",
+            "icon": "📝",
+            "color": "#3498db"
+        },
+        {
+            "id": "calculator",
+            "name": "Calculator",
+            "path": "calc.exe",
+            "icon": "🔢",
+            "color": "#e74c3c"
+        },
+        {
+            "id": "paint",
+            "name": "Paint",
+            "path": "mspaint.exe",
+            "icon": "🎨",
+            "color": "#2ecc71"
+        },
+        {
+            "id": "explorer",
+            "name": "Explorer",
+            "path": "explorer.exe",
+            "icon": "📁",
+            "color": "#f39c12"
+        },
+        {
+            "id": "wordpad",
+            "name": "WordPad",
+            "path": "wordpad.exe",
+            "icon": "📄",
+            "color": "#9b59b6"
+        },
+        {
+            "id": "cmd",
+            "name": "Command Prompt",
+            "path": "cmd.exe",
+            "icon": "⌨",
+            "color": "#1abc9c"
+        }
+    ]
+}
