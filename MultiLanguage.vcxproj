@@ -19,9 +19,6 @@
     <Keyword>QtVS_v304</Keyword>
     <RootNamespace>MultiLanguage</RootNamespace>
     <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
-    <!-- Qt VS Tools: set the Qt installation to use.
-         Change "6.x.x_msvc2022_64" to match your installed Qt version. -->
-    <QtInstall>6.x.x_msvc2022_64</QtInstall>
     <QtModules>core;gui;quick;qml</QtModules>
   </PropertyGroup>
 
@@ -32,20 +29,24 @@
           Condition="Exists('$(QtMsBuild)\qt_defaults.props')" />
 
   <!-- ── Per-configuration settings ─────────────────────────── -->
-  <PropertyGroup Condition="'$(Configuration)'=='Debug'" Label="Configuration">
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>true</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
     <CharacterSet>Unicode</CharacterSet>
     <QtBuildConfig>debug</QtBuildConfig>
+    <!-- Change this to the Qt version name shown in Qt VS Tools > Qt Versions -->
+    <QtInstall>6.x.x_msvc2022_64</QtInstall>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Configuration)'=='Release'" Label="Configuration">
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
     <UseDebugLibraries>false</UseDebugLibraries>
     <PlatformToolset>v143</PlatformToolset>
     <WholeProgramOptimization>true</WholeProgramOptimization>
     <CharacterSet>Unicode</CharacterSet>
     <QtBuildConfig>release</QtBuildConfig>
+    <!-- Change this to the Qt version name shown in Qt VS Tools > Qt Versions -->
+    <QtInstall>6.x.x_msvc2022_64</QtInstall>
   </PropertyGroup>
 
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
@@ -81,11 +82,13 @@
   <ItemGroup>
     <!-- QtMsBuild will run moc on headers that contain Q_OBJECT -->
     <QtMoc Include="LanguageSwitcher.h" />
+    <QtMoc Include="AppLauncher.h" />
   </ItemGroup>
 
-  <!-- ── QML file ────────────────────────────────────────────── -->
+  <!-- ── QML / config files ─────────────────────────────────── -->
   <ItemGroup>
     <None Include="main.qml" />
+    <None Include="apps.json" />
   </ItemGroup>
 
   <!-- ── Qt resource file (rcc) ──────────────────────────────── -->
