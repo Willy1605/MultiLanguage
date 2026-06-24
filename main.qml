@@ -5,107 +5,137 @@ import QtQuick.Layouts
 ApplicationWindow {
     id: root
     visible: true
-    width: 480
-    height: 340
-    title: qsTr("Multi-Language Demo")
+    width: 420
+    height: Math.max(300, 80 + appColumn.implicitHeight + 40)
+    minimumWidth: 320
+    title: qsTr("App Launcher")
 
-    // Track active language; updated from C++ via context property
-    property string activeLang: currentLang
-
-    background: Rectangle { color: "#f5f5f5" }
-
-    ColumnLayout {
-        anchors.centerIn: parent
-        spacing: 20
-
-        // ── App title ──────────────────────────────────────────
-        Label {
-            Layout.alignment: Qt.AlignHCenter
-            text: qsTr("Welcome!")
-            font.pixelSize: 28
-            font.bold: true
-            color: "#2c3e50"
-        }
-
-        // ── Greeting message ───────────────────────────────────
-        Label {
-            Layout.alignment: Qt.AlignHCenter
-            text: qsTr("Please select your preferred language below.")
-            font.pixelSize: 14
-            color: "#555"
-            wrapMode: Text.WordWrap
-            horizontalAlignment: Text.AlignHCenter
-        }
-
-        // ── Language toggle buttons ────────────────────────────
-        RowLayout {
-            Layout.alignment: Qt.AlignHCenter
-            spacing: 12
-
-            Button {
-                text: "English"
-                highlighted: root.activeLang === "en"
-                onClicked: {
-                    languageSwitcher.setLanguage("en")
-                    root.activeLang = "en"
-                }
-            }
-
-            Button {
-                text: "Türkçe"
-                highlighted: root.activeLang === "tr"
-                onClicked: {
-                    languageSwitcher.setLanguage("tr")
-                    root.activeLang = "tr"
-                }
-            }
-        }
-
-        // ── Divider ────────────────────────────────────────────
-        Rectangle {
-            Layout.fillWidth: true
-            height: 1
-            color: "#ddd"
-        }
-
-        // ── Sample form with Qt widgets ────────────────────────
-        GridLayout {
-            columns: 2
-            columnSpacing: 16
-            rowSpacing: 10
-            Layout.alignment: Qt.AlignHCenter
-
-            Label { text: qsTr("Name:"); color: "#333" }
-            TextField {
-                placeholderText: qsTr("Enter your name")
-                implicitWidth: 200
-            }
-
-            Label { text: qsTr("Email:"); color: "#333" }
-            TextField {
-                placeholderText: qsTr("Enter your email")
-                implicitWidth: 200
-            }
-        }
-
-        // ── Action button ──────────────────────────────────────
-        Button {
-            Layout.alignment: Qt.AlignHCenter
-            text: qsTr("Submit")
-            onClicked: confirmDialog.open()
+    background: Rectangle {
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: "#1e1e2e" }
+            GradientStop { position: 1.0; color: "#2a2a3e" }
         }
     }
 
-    // ── Confirmation dialog ────────────────────────────────────
-    Dialog {
-        id: confirmDialog
-        anchors.centerIn: parent
-        title: qsTr("Confirmation")
-        modal: true
-        standardButtons: Dialog.Ok | Dialog.Cancel
+    ColumnLayout {
+        id: appColumn
+        anchors {
+            top: parent.top
+            left: parent.left
+            right: parent.right
+            topMargin: 32
+            leftMargin: 32
+            rightMargin: 32
+        }
+        spacing: 0
 
         Label {
-            text: qsTr("Are you sure you want to submit?")
+            Layout.alignment: Qt.AlignHCenter
+            text: qsTr("App Launcher")
+            font.pixelSize: 22
+            font.bold: true
+            color: "#cdd6f4"
+            bottomPadding: 8
         }
+
+        Label {
+            Layout.alignment: Qt.AlignHCenter
+            text: qsTr("Select an application to launch")
+            font.pixelSize: 12
+            color: "#6c7086"
+            bottomPadding: 24
+        }
+
+        // No apps loaded state
+        Label {
+            Layout.alignment: Qt.AlignHCenter
+            visible: appLauncher.apps.length === 0
+            text: qsTr("No apps found in apps.json")
+            font.pixelSize: 13
+            color: "#f38ba8"
+        }
+
+        Repeater {
+            model: appLauncher.apps
+
+            delegate: Rectangle {
+                Layout.fillWidth: true
+                Layout.bottomMargin: 10
+                height: 52
+                radius: 10
+                color: mouseArea.containsMouse
+                       ? (mouseArea.pressed ? "#45475a" : "#313244")
+                       : "#1e1e2e"
+                border.color: mouseArea.containsMouse ? "#89b4fa" : "#45475a"
+                border.width: 1
+
+                Behavior on color { ColorAnimation { duration: 120 } }
+                Behavior on border.color { ColorAnimation { duration: 120 } }
+
+                RowLayout {
+                    anchors {
+                        verticalCenter: parent.verticalCenter
+                        left: parent.left
+                        right: parent.right
+                        leftMargin: 18
+                        rightMargin: 18
+                    }
+                    spacing: 12
+
+                    Rectangle {
+                        width: 32; height: 32
+                        radius: 8
+                        color: "#89b4fa"
+                        opacity: 0.15
+
+                        Label {
+                            anchors.centerIn: parent
+                            text: modelData.name.charAt(0).toUpperCase()
+                            font.pixelSize: 15
+                            font.bold: true
+                            color: "#89b4fa"
+                        }
+                    }
+
+                    ColumnLayout {
+                        spacing: 2
+
+                        Label {
+                            text: modelData.name
+                            font.pixelSize: 14
+                            font.bold: true
+                            color: "#cdd6f4"
+                        }
+
+                        Label {
+                            text: modelData.path
+                            font.pixelSize: 10
+                            color: "#6c7086"
+                            elide: Text.ElideMiddle
+                            Layout.maximumWidth: root.width - 160
+                        }
+                    }
+
+                    Item { Layout.fillWidth: true }
+
+                    Label {
+                        text: "▶"
+                        font.pixelSize: 14
+                        color: mouseArea.containsMouse ? "#89b4fa" : "#45475a"
+                        Behavior on color { ColorAnimation { duration: 120 } }
+                    }
+                }
+
+                MouseArea {
+                    id: mouseArea
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: appLauncher.launch(modelData.path)
+                }
+            }
+        }
+
+        Item { height: 8 }
     }
 }

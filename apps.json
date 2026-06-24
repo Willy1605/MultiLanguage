@@ -1,0 +1,8 @@
+{
+    "apps": [
+        { "name": "Notepad",     "path": "C:/Windows/notepad.exe" },
+        { "name": "Calculator",  "path": "C:/Windows/System32/calc.exe" },
+        { "name": "Paint",       "path": "C:/Windows/System32/mspaint.exe" },
+        { "name": "Explorer",    "path": "C:/Windows/explorer.exe" }
+    ]
+}

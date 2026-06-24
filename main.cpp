@@ -3,7 +3,9 @@
 #include <QQmlContext>
 #include <QTranslator>
 #include <QLocale>
+#include <QDir>
 #include "LanguageSwitcher.h"
+#include "AppLauncher.h"
 
 int main(int argc, char *argv[])
 {
@@ -22,6 +24,12 @@ int main(int argc, char *argv[])
     LanguageSwitcher switcher(engine, translator);
     engine.rootContext()->setContextProperty("currentLang", defaultLang);
     engine.rootContext()->setContextProperty("languageSwitcher", &switcher);
+
+    AppLauncher launcher;
+    // Look for apps.json next to the executable
+    const QString jsonPath = QDir(app.applicationDirPath()).filePath("apps.json");
+    launcher.loadFromFile(jsonPath);
+    engine.rootContext()->setContextProperty("appLauncher", &launcher);
 
     engine.load(QUrl(QStringLiteral("qrc:/qml/main.qml")));
     if (engine.rootObjects().isEmpty())
